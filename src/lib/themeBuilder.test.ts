@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   THEME_BUILDER_PRESETS,
+  THEME_BUILDER_STORAGE_KEY,
   buildMeshGradientBackground,
   generateThemeCss,
+  getActiveThemeBuilderConfig,
   inferThemeMode,
   normalizeThemeBuilderConfig,
   pickContrastText,
   readSavedThemeBuilderConfig,
+  saveThemeBuilderConfig,
 } from './themeBuilder';
 
 describe('themeBuilder', () => {
@@ -104,5 +107,37 @@ describe('themeBuilder', () => {
     expect(normalized.backdropBlur).toBe(32);
     expect(normalized.meshGrain).toBe(60);
     expect(normalized.wallpaperKind).toBe('mesh');
+  });
+
+  it('returns a referentially stable snapshot from getActiveThemeBuilderConfig', () => {
+    const store = new Map<string, string>();
+    const prevLocalStorage = globalThis.localStorage;
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      value: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, value: string) => {
+          store.set(key, value);
+        },
+        removeItem: (key: string) => {
+          store.delete(key);
+        },
+      },
+    });
+
+    try {
+      saveThemeBuilderConfig(THEME_BUILDER_PRESETS[1].config);
+      expect(store.has(THEME_BUILDER_STORAGE_KEY)).toBe(true);
+      const first = getActiveThemeBuilderConfig();
+      const second = getActiveThemeBuilderConfig();
+      expect(first).not.toBeNull();
+      expect(first).toBe(second);
+    } finally {
+      saveThemeBuilderConfig(null);
+      Object.defineProperty(globalThis, 'localStorage', {
+        configurable: true,
+        value: prevLocalStorage,
+      });
+    }
   });
 });

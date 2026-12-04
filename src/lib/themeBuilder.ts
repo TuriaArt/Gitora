@@ -459,6 +459,8 @@ export function readSavedThemeBuilderConfig(
 
 let previewConfig: ThemeBuilderConfig | null = null;
 let isPreviewActive = false;
+let cachedRawStorage: string | null | undefined;
+let cachedSavedConfig: ThemeBuilderConfig | null = null;
 const listeners = new Set<() => void>();
 
 function notifyListeners() {
@@ -476,7 +478,12 @@ export function subscribeThemeBuilderChange(listener: () => void): () => void {
 
 export function getSavedThemeBuilderConfig(): ThemeBuilderConfig | null {
   if (typeof localStorage === 'undefined') return null;
-  return readSavedThemeBuilderConfig(localStorage.getItem(THEME_BUILDER_STORAGE_KEY));
+  const raw = localStorage.getItem(THEME_BUILDER_STORAGE_KEY);
+  if (raw !== cachedRawStorage) {
+    cachedRawStorage = raw;
+    cachedSavedConfig = readSavedThemeBuilderConfig(raw);
+  }
+  return cachedSavedConfig;
 }
 
 export function getActiveThemeBuilderConfig(): ThemeBuilderConfig | null {
@@ -527,12 +534,15 @@ export function saveThemeBuilderConfig(config: ThemeBuilderConfig | null): void 
   previewConfig = null;
   if (typeof localStorage !== 'undefined') {
     if (config) {
-      localStorage.setItem(
-        THEME_BUILDER_STORAGE_KEY,
-        JSON.stringify(normalizeThemeBuilderConfig(config)),
-      );
+      const normalized = normalizeThemeBuilderConfig(config);
+      const raw = JSON.stringify(normalized);
+      localStorage.setItem(THEME_BUILDER_STORAGE_KEY, raw);
+      cachedRawStorage = raw;
+      cachedSavedConfig = normalized;
     } else {
       localStorage.removeItem(THEME_BUILDER_STORAGE_KEY);
+      cachedRawStorage = null;
+      cachedSavedConfig = null;
     }
   }
   applyThemeBuilderToDocument(config);
