@@ -78,6 +78,7 @@ describe('themeBuilder', () => {
     expect(css).not.toContain('in oklch');
     expect(css).toContain('[class*="bg-[#261732]"]:not(button):not(a):not([data-gitora-sidebar]):not([data-login-brand-badge])');
     expect(css).toContain('[data-login-brand-badge]');
+    expect(css).toContain('[class*="bg-[var(--selection-bg)]"] [class*="text-[#7D7482]"]');
     expect(css).toContain('[class*="bg-[#1D1226]"]');
   });
 

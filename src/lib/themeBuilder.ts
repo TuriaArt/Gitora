@@ -465,6 +465,16 @@ a[class*="bg-[#261732]"],
 [data-login-brand-badge] [class*="text-[#E7E0D6]"] {
   color: var(--selection-ink) !important;
 }
+
+[class*="bg-[var(--selection-bg)]"] [class*="text-[#7D7482]"],
+[class*="bg-[var(--selection-bg)]"] [class*="text-[var(--muted)]"] {
+  color: color-mix(in oklab, var(--selection-ink) 74%, transparent) !important;
+}
+
+[class*="bg-[var(--selection-bg)]"] button[class*="bg-[#261732]"] {
+  background-color: var(--selection-ink) !important;
+  color: var(--selection-bg) !important;
+}
 ${meshRules}`;
 }
 
