@@ -84,7 +84,10 @@ export const LoginModal: React.FC = () => {
             ← Назад к GitHub
           </button>
         )}
-        <div className="w-14 h-14 rounded-2xl bg-[#261732] grid place-items-center mb-6">
+        <div
+          data-login-brand-badge
+          className="w-14 h-14 rounded-2xl bg-[#261732] grid place-items-center mb-6"
+        >
           <Github size={28} className="text-[#E7E0D6]" />
         </div>
         <h2 id="login-title" className="text-2xl font-bold tracking-tight mb-2">

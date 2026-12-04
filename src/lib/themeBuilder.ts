@@ -437,27 +437,32 @@ body {
   color: color-mix(in oklab, ${sidebarInk} 68%, transparent) !important;
 }
 
-[class*="bg-[#261732]"]:not(button):not(a):not([data-gitora-sidebar]),
+[class*="bg-[#261732]"]:not(button):not(a):not([data-gitora-sidebar]):not([data-login-brand-badge]),
 [class*="bg-[#1D1226]"] {
-  background-color: ${hasMesh ? `color-mix(in oklab, ${config.surface} ${Math.min(96, surfaceAlpha + 12)}%, transparent)` : config.surface} !important;
+  background-color: ${hasMesh ? `color-mix(in oklab, ${config.surface} ${Math.min(96, surfaceAlpha + 12)}%, ${config.foreground} 6%)` : `color-mix(in oklab, ${config.surface} 92%, ${config.foreground} 8%)`} !important;
   color: var(--ink) !important;
   border-color: var(--line) !important;${hasMesh ? `\n  backdrop-filter: blur(${config.backdropBlur}px);\n  -webkit-backdrop-filter: blur(${config.backdropBlur}px);` : ''}
 }
 
-[class*="bg-[#261732]"]:not(button):not(a):not([data-gitora-sidebar]) [class*="text-[#E7E0D6]"],
+[class*="bg-[#261732]"]:not(button):not(a):not([data-gitora-sidebar]):not([data-login-brand-badge]) [class*="text-[#E7E0D6]"],
 [class*="bg-[#1D1226]"] [class*="text-[#E7E0D6]"] {
   color: var(--ink) !important;
 }
 
-[class*="bg-[#261732]"]:not(button):not(a):not([data-gitora-sidebar]) [class*="text-[rgba(231,224,214"],
+[class*="bg-[#261732]"]:not(button):not(a):not([data-gitora-sidebar]):not([data-login-brand-badge]) [class*="text-[rgba(231,224,214"],
 [class*="bg-[#1D1226]"] [class*="text-[rgba(231,224,214"] {
   color: color-mix(in oklab, var(--ink) 78%, transparent) !important;
 }
 
+[data-login-brand-badge],
 button[class*="bg-[#261732]"],
 a[class*="bg-[#261732]"],
 [class*="bg-[#AEA989]"] {
   background-color: var(--branch-main) !important;
+  color: var(--selection-ink) !important;
+}
+
+[data-login-brand-badge] [class*="text-[#E7E0D6]"] {
   color: var(--selection-ink) !important;
 }
 ${meshRules}`;
