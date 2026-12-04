@@ -1,3 +1,8 @@
+import {
+  applyThemeBuilderToDocument,
+  getSavedThemeBuilderConfig,
+} from './themeBuilder';
+
 export type ThemePreference = 'light' | 'dark' | 'system';
 
 export function resolveTheme(
@@ -24,4 +29,6 @@ export function applyThemePreference(
 ) {
   root.dataset.themePreference = preference;
   root.dataset.theme = resolveTheme(preference, prefersDark);
+  const customTheme = getSavedThemeBuilderConfig();
+  applyThemeBuilderToDocument(customTheme, root);
 }

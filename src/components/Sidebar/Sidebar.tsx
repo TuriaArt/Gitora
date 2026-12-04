@@ -44,7 +44,10 @@ export const Sidebar: React.FC = () => {
   };
 
   return (
-    <aside className={`fixed inset-y-0 left-0 w-60 bg-[#261732] text-[#E7E0D6] flex flex-col z-20 transform transition-transform duration-300 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0`}>
+    <aside
+      data-gitora-sidebar
+      className={`fixed inset-y-0 left-0 w-60 bg-[#261732] text-[#E7E0D6] flex flex-col z-20 transform transition-transform duration-300 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0`}
+    >
       <div className="h-[70px] flex items-center justify-between px-4">
         <div className="flex items-center gap-2.5">
           <img src={appIconUrl} alt="" width={32} height={32} className="w-8 h-8 aspect-square object-contain flex-none" />

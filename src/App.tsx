@@ -49,6 +49,7 @@ import { ConnectionErrorPanel } from './components/common/ConnectionErrorPanel';
 import { MoreMenu } from './components/common/MoreMenu';
 import { Toast } from './components/common/Toast';
 import { UpdateNotice } from './components/common/UpdateNotice';
+import { ThemeBackdrop } from './components/common/ThemeBackdrop';
 
 export const App: React.FC = () => {
   const {
@@ -100,7 +101,8 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--app-bg)] text-[var(--ink)]">
+    <div data-app-shell className="relative z-[1] min-h-screen bg-[var(--app-bg)] text-[var(--ink)]">
+      <ThemeBackdrop />
       <Sidebar />
 
       {mobileOpen && (
@@ -112,7 +114,7 @@ export const App: React.FC = () => {
       )}
 
       <main className="md:ml-60 min-w-0 min-h-screen flex flex-col">
-        <header className="h-[58px] border-b border-[rgba(38,23,50,.12)] flex items-center gap-2 px-3 sm:px-6 bg-[var(--header-bg)] text-[var(--ink)] backdrop-blur-[14px] sticky top-0 z-10">
+        <header data-app-header className="h-[58px] border-b border-[rgba(38,23,50,.12)] flex items-center gap-2 px-3 sm:px-6 bg-[var(--header-bg)] text-[var(--ink)] backdrop-blur-[14px] sticky top-0 z-10">
           <button
             className="md:hidden w-8 h-8 flex-none grid place-items-center rounded-lg"
             aria-label="Открыть меню"

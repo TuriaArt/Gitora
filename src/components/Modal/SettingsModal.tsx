@@ -1,9 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { FolderOpen, Palette, RefreshCw, Settings, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { applyThemePreference, ThemePreference } from '../../lib/theme';
+import { applyThemePreference, readThemePreference, resolveTheme, ThemePreference } from '../../lib/theme';
+import {
+  DEFAULT_THEME_BUILDER_CONFIG,
+  clearThemeBuilderPreview,
+  getSavedThemeBuilderConfig,
+  previewThemeBuilderConfig,
+  saveThemeBuilderConfig,
+  type ThemeBuilderConfig,
+} from '../../lib/themeBuilder';
 import { SelectMenu } from '../common/SelectMenu';
 import { AiConnectionPanel } from '../AI/AiConnectionPanel';
+import { ThemeBuilderSection } from './ThemeBuilderSection';
 
 interface Settings {
   theme: ThemePreference;
@@ -25,6 +34,16 @@ export const SettingsModal: React.FC = () => {
   const [section, setSection] = useState<'general' | 'integrations'>('general');
   const [closing, setClosing] = useState(false);
   const [syncing, setSyncing] = useState(false);
+  const [builderConfig, setBuilderConfig] = useState<ThemeBuilderConfig>(
+    () => getSavedThemeBuilderConfig() ?? DEFAULT_THEME_BUILDER_CONFIG,
+  );
+  const [isCustomThemeActive, setIsCustomThemeActive] = useState<boolean>(
+    () => getSavedThemeBuilderConfig() !== null,
+  );
+
+  useEffect(() => () => {
+    clearThemeBuilderPreview();
+  }, []);
 
   useEffect(() => {
     const saved = localStorage.getItem('gitora-settings');
@@ -47,16 +66,24 @@ export const SettingsModal: React.FC = () => {
 
   const close = () => {
     if (loading || closing) return;
+    clearThemeBuilderPreview();
+    applyThemePreference(readThemePreference(localStorage.getItem('gitora-settings')));
     setClosing(true);
     window.setTimeout(() => setSettingsOpen(false), 150);
   };
 
   const save = async () => {
     localStorage.setItem('gitora-settings', JSON.stringify(settings));
-    applyThemePreference(settings.theme);
+    if (isCustomThemeActive) {
+      saveThemeBuilderConfig(builderConfig);
+    } else {
+      saveThemeBuilderConfig(null);
+      applyThemePreference(settings.theme);
+    }
     if (project) await refreshRepositoryData();
     notify('Настройки сохранены');
-    close();
+    setClosing(true);
+    window.setTimeout(() => setSettingsOpen(false), 150);
   };
 
   const selectDownloadFolder = async () => {
@@ -97,7 +124,7 @@ export const SettingsModal: React.FC = () => {
       onMouseDown={(event) => event.target === event.currentTarget && close()}
     >
       <div
-        className="modal-panel w-[min(560px,100%)] max-h-[calc(100vh-24px)] overflow-auto rounded-2xl p-6 sm:p-7 relative"
+        className="modal-panel w-[min(640px,100%)] max-h-[calc(100vh-24px)] overflow-auto rounded-2xl p-6 sm:p-7 relative"
         role="dialog"
         aria-modal="true"
         aria-labelledby="settings-title"
@@ -148,17 +175,23 @@ export const SettingsModal: React.FC = () => {
           </div>
 
           <div>
-            <label className="text-xs font-bold block mb-2">Тема</label>
+            <label className="text-xs font-bold block mb-2">Стандартная тема</label>
             <div className="grid grid-cols-3 gap-2">
               {(['light', 'dark', 'system'] as const).map((theme) => (
                 <button
                   key={theme}
-                  className={`h-[40px] border rounded-lg text-xs flex items-center justify-center gap-1.5 ${settings.theme === theme ? 'bg-[var(--selection-bg)] text-[var(--selection-ink)] border-[#AEA989]' : 'border-[rgba(38,23,50,.12)]'}`}
+                  type="button"
+                  className={`h-[40px] border rounded-lg text-xs flex items-center justify-center gap-1.5 ${!isCustomThemeActive && settings.theme === theme ? 'bg-[var(--selection-bg)] text-[var(--selection-ink)] border-[#AEA989]' : 'border-[rgba(38,23,50,.12)]'}`}
                   onClick={() => {
                     const nextSettings = { ...settings, theme };
                     setSettings(nextSettings);
-                    localStorage.setItem('gitora-settings', JSON.stringify(nextSettings));
-                    applyThemePreference(theme);
+                    setIsCustomThemeActive(false);
+                    previewThemeBuilderConfig(null);
+                    document.documentElement.dataset.themePreference = theme;
+                    document.documentElement.dataset.theme = resolveTheme(
+                      theme,
+                      window.matchMedia('(prefers-color-scheme: dark)').matches,
+                    );
                   }}
                 >
                   {theme === 'light' ? 'Светлая' : theme === 'dark' ? 'Тёмная' : 'Системная'}
@@ -166,6 +199,26 @@ export const SettingsModal: React.FC = () => {
               ))}
             </div>
           </div>
+
+          <ThemeBuilderSection
+            config={builderConfig}
+            isActive={isCustomThemeActive}
+            onChange={(next) => {
+              setBuilderConfig(next);
+              setIsCustomThemeActive(true);
+              previewThemeBuilderConfig(next);
+            }}
+            onResetToStandard={() => {
+              setIsCustomThemeActive(false);
+              setBuilderConfig(DEFAULT_THEME_BUILDER_CONFIG);
+              previewThemeBuilderConfig(null);
+              document.documentElement.dataset.themePreference = settings.theme;
+              document.documentElement.dataset.theme = resolveTheme(
+                settings.theme,
+                window.matchMedia('(prefers-color-scheme: dark)').matches,
+              );
+            }}
+          />
 
           <div>
             <label className="text-xs font-bold block mb-2">
