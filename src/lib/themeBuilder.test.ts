@@ -76,6 +76,8 @@ describe('themeBuilder', () => {
 
     expect(css).toContain('in oklab');
     expect(css).not.toContain('in oklch');
+    expect(css).toContain('[class*="bg-[#261732]"]:not(button):not(a):not([data-gitora-sidebar])');
+    expect(css).toContain('[class*="bg-[#1D1226]"]');
   });
 
   it('generates transparent shell, blur, and reduced-transparency fallback for mesh mode', () => {
