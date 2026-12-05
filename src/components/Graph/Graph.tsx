@@ -331,25 +331,25 @@ export const Graph: React.FC<GraphProps> = ({ focusAuthor = '', onAuthorFocusApp
         onClearFilters={clearFilters}
       />
 
-      <div className="absolute bottom-3 left-3 z-20 max-w-[min(330px,calc(100%-24px))] rounded-xl border border-[var(--line)] bg-[var(--surface)]/95 p-3 shadow-[var(--shadow-border)] backdrop-blur-sm" data-graph-control>
-        <div className="mb-2 text-xs font-extrabold tracking-[1.5px] text-[var(--muted)]">ЛЕГЕНДА ВЕТОК</div>
-        <div className="max-h-24 space-y-1 overflow-auto pr-1">
+      <div className="absolute bottom-3 left-3 z-20 max-w-[min(420px,calc(100%-24px))] rounded-xl border border-[var(--line)] bg-[var(--surface)]/95 p-3.5 sm:p-4 shadow-[var(--shadow-border)] backdrop-blur-sm" data-graph-control>
+        <div className="mb-2.5 text-xs font-extrabold tracking-[1.5px] text-[var(--muted)]">ЛЕГЕНДА ВЕТОК</div>
+        <div className="max-h-40 space-y-1.5 overflow-auto pr-1">
           {branches.map(branch => {
             const isActive = filters.branch === branch.name || (filters.branch === 'all' && branch.name === defaultBranchName);
             const isHead = headShas.has(branch.tipSha);
             return (
-              <div key={branch.name} className={`flex items-center gap-2 text-xs ${isActive ? 'font-bold text-[var(--ink)]' : 'text-[var(--muted)]'}`} aria-current={isActive ? 'true' : undefined}>
-                <span className="h-2 w-2 flex-none rounded-full" style={{ backgroundColor: branch.color }} />
+              <div key={branch.name} className={`flex items-center gap-2.5 text-[13px] leading-snug ${isActive ? 'font-bold text-[var(--ink)]' : 'text-[var(--muted)]'}`} aria-current={isActive ? 'true' : undefined}>
+                <span className="h-2.5 w-2.5 flex-none rounded-full" style={{ backgroundColor: branch.color }} />
                 <span className="min-w-0 truncate">{branch.name}</span>
-                {isActive && <span className="rounded bg-[var(--surface-strong)] px-1 text-xs">активная</span>}
-                {isHead && <span className="rounded bg-[var(--sage)] px-1 text-xs font-bold text-[var(--ink)]">HEAD</span>}
+                {isActive && <span className="rounded bg-[var(--surface-strong)] px-1.5 py-0.5 text-[11px] font-semibold">активная</span>}
+                {isHead && <span className="rounded bg-[var(--sage)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--selection-ink)]">HEAD</span>}
               </div>
             );
           })}
         </div>
-        <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 border-t border-[var(--line)] pt-2 text-xs text-[var(--muted)]">
-          <span className="flex items-center gap-1"><GitMerge size={12} className="text-[var(--branch-violet)]" /> merge</span>
-          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full border border-[var(--sage)]" /> выбранный/HEAD</span>
+        <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-t border-[var(--line)] pt-2.5 text-[13px] text-[var(--muted)]">
+          <span className="flex items-center gap-1.5"><GitMerge size={13} className="text-[var(--branch-violet)]" /> merge</span>
+          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full border border-[var(--sage)]" /> выбранный/HEAD</span>
         </div>
       </div>
     </div>
