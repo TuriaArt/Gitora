@@ -359,12 +359,12 @@ export const App: React.FC = () => {
               <div className="flex min-h-[445px] flex-1 flex-col md:flex-row">
                 {activeTab === 'graph' ? (
                   graphVisible ? (
-                  <>
+                  <div className="flex flex-1 min-w-0 flex-col">
+                    <DetailPanel />
                     <div className="flex-1 min-w-0 min-h-0 overflow-auto">
                       <Graph focusAuthor={graphAuthorFocus} onAuthorFocusApplied={() => setGraphAuthorFocus('')} />
                     </div>
-                    <DetailPanel />
-                  </>
+                  </div>
                   ) : (
                     <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
                       <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[var(--surface-soft)] text-[var(--muted)]">
