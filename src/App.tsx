@@ -192,80 +192,90 @@ export const App: React.FC = () => {
           </div>
         ) : (
           <>
-            <section className="px-4 sm:px-8 py-6 sm:py-8 flex flex-col lg:flex-row lg:justify-between lg:items-end gap-5">
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 text-xs text-[#7D7482] font-semibold">
-                  <span className="w-[23px] h-[23px] rounded-md bg-[#E7E0D6] grid place-items-center">
-                    <Box size={14} />
-                  </span>
-                  <span className="truncate">{project.repo}</span>
+            <section className="px-4 sm:px-8 py-6 sm:py-7 flex flex-col gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 text-xs text-[#7D7482] font-semibold">
+                    <span className="w-[23px] h-[23px] rounded-md bg-[#E7E0D6] grid place-items-center">
+                      <Box size={14} />
+                    </span>
+                    <span className="truncate">{project.repo}</span>
+                  </div>
+                  <div className="mt-3 mb-2 flex items-center gap-3">
+                    <h1 className="text-[28px] sm:text-[32px] leading-none tracking-tight truncate text-balance">{project.name}</h1>
+                    <button
+                      type="button"
+                      className="h-9 flex-none rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink)] flex items-center gap-1.5 hover:bg-[var(--surface-soft)] disabled:opacity-50"
+                      onClick={() => void syncAllData()}
+                      disabled={loading}
+                      aria-label="Обновить репозиторий"
+                      title="Обновить репозиторий"
+                      data-project-refresh
+                    >
+                      <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
+                      <span>{loading ? 'Обновление…' : 'Обновить'}</span>
+                    </button>
+                  </div>
+                  <p className="text-xs text-[#7D7482]">История проекта и связи между ветками.</p>
                 </div>
-                <div className="mt-3 mb-2 flex items-center gap-3">
-                  <h1 className="text-[28px] sm:text-[32px] leading-none tracking-tight truncate text-balance">{project.name}</h1>
-                  <button
-                    type="button"
-                    className="h-9 flex-none rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink)] flex items-center gap-1.5 hover:bg-[var(--surface-soft)] disabled:opacity-50"
-                    onClick={() => void syncAllData()}
-                    disabled={loading}
-                    aria-label="Обновить репозиторий"
-                    title="Обновить репозиторий"
-                    data-project-refresh
-                  >
-                    <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
-                    <span>{loading ? 'Обновление…' : 'Обновить'}</span>
-                  </button>
-                </div>
-                <p className="text-xs text-[#7D7482]">История проекта и связи между ветками.</p>
+                {lastUpdatedAt && (
+                  <p className="text-xs text-[#7D7482] sm:text-right flex-none" aria-live="polite">
+                    Обновлено в {new Date(lastUpdatedAt).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}
+                  </p>
+                )}
               </div>
-              <div className="flex w-full flex-wrap items-center justify-end gap-1.5 lg:w-auto" data-project-actions>
+              <div className="flex w-full flex-wrap items-center gap-2" data-project-actions>
                 <button
                   type="button"
-                  className="min-h-10 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 text-sm font-semibold flex items-center gap-1.5 hover:bg-[var(--surface-soft)]"
+                  className="min-h-10 flex-1 min-w-[130px] justify-center rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-sm font-semibold flex items-center gap-2 hover:bg-[var(--surface-soft)]"
                   onClick={() => setChangesOpen(true)}
                   aria-label="Открыть изменения проекта"
                   data-project-changes
                 >
-                  <GitCompare size={14} />
+                  <GitCompare size={15} />
                   Изменения
                 </button>
                 <button
                   type="button"
-                  className="min-h-10 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 text-sm font-semibold flex items-center gap-1.5 hover:bg-[var(--surface-soft)]"
+                  className="min-h-10 flex-1 min-w-[120px] justify-center rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-sm font-semibold flex items-center gap-2 hover:bg-[var(--surface-soft)]"
                   onClick={() => setReleaseOpen(true)}
                   aria-label="Открыть релизы"
                   data-project-release
                 >
-                  <PackagePlus size={14} />
+                  <PackagePlus size={15} />
                   Релиз
                 </button>
                 <button
                   type="button"
-                  className="min-h-10 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 text-sm font-semibold flex items-center gap-1.5 hover:bg-[var(--surface-soft)]"
+                  className="min-h-10 flex-1 min-w-[120px] justify-center rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-sm font-semibold flex items-center gap-2 hover:bg-[var(--surface-soft)]"
                   onClick={() => setReadmeOpen(true)}
                   aria-label="Открыть README"
                   data-project-readme
                 >
-                  <BookOpen size={14} />
+                  <BookOpen size={15} />
                   README
+                </button>
+                <button
+                  type="button"
+                  className="min-h-10 flex-1 min-w-[170px] justify-center rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-sm font-semibold flex items-center gap-2 hover:bg-[var(--surface-soft)]"
+                  onClick={() => { setBranchStartTab('list'); setBranchOpen(true); }}
+                  aria-label="Управление ветками"
+                  data-project-branches
+                >
+                  <GitBranch size={15} />
+                  Управление ветками
                 </button>
                 <MoreMenu
                   label="Дополнительные действия репозитория"
                   triggerTestId="data-project-more-trigger"
                   menuTestId="data-project-more-menu"
                   items={[
-                    { id: 'sync', label: loading ? 'Синхронизация…' : 'Синхронизация', icon: RefreshCw, onSelect: () => void syncAllData(), disabled: loading },
-                    { id: 'edit', label: 'Редактировать', icon: Pencil, onSelect: () => setEditOpen(true), dividerBefore: true },
-                    { id: 'branches', label: 'Управление ветками', icon: GitBranch, onSelect: () => { setBranchStartTab('list'); setBranchOpen(true); } },
+                    { id: 'edit', label: 'Редактировать', icon: Pencil, onSelect: () => setEditOpen(true) },
                     { id: 'copy-link', label: 'Копировать ссылку', icon: Link2, onSelect: () => void copyRepositoryUrl() },
                     { id: 'github', label: `Открыть на ${providerLabel}`, icon: Code2, onSelect: () => void openExternal(repoWebUrl(project.repo)), external: true },
                   ]}
                 />
               </div>
-              {lastUpdatedAt && (
-                <p className="text-xs text-[#7D7482] lg:text-right" aria-live="polite">
-                  Обновлено в {new Date(lastUpdatedAt).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}
-                </p>
-              )}
             </section>
 
             <section className="mx-4 sm:mx-8 mb-5 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-0 p-4 bg-white rounded-xl border border-[rgba(38,23,50,.12)]">
