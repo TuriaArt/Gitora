@@ -200,7 +200,21 @@ export const App: React.FC = () => {
                   </span>
                   <span className="truncate">{project.repo}</span>
                 </div>
-                <h1 className="text-[28px] sm:text-[32px] leading-none tracking-tight mt-3 mb-2 truncate text-balance">{project.name}</h1>
+                <div className="mt-3 mb-2 flex items-center gap-3">
+                  <h1 className="text-[28px] sm:text-[32px] leading-none tracking-tight truncate text-balance">{project.name}</h1>
+                  <button
+                    type="button"
+                    className="h-9 flex-none rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink)] flex items-center gap-1.5 hover:bg-[var(--surface-soft)] disabled:opacity-50"
+                    onClick={() => void syncAllData()}
+                    disabled={loading}
+                    aria-label="Обновить репозиторий"
+                    title="Обновить репозиторий"
+                    data-project-refresh
+                  >
+                    <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
+                    <span>{loading ? 'Обновление…' : 'Обновить'}</span>
+                  </button>
+                </div>
                 <p className="text-xs text-[#7D7482]">История проекта и связи между ветками.</p>
               </div>
               <div className="flex w-full flex-wrap items-center justify-end gap-1.5 lg:w-auto" data-project-actions>
